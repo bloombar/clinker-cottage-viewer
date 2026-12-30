@@ -1,0 +1,45 @@
+# Builds the zip, makes a new release if its contents changed, then publishes the page that links to it.
+name: Publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main      # also when an old run is started again
+      - run: python3 make_zip.py
+      - name: Release the zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip=clinker-cottage-print-files.zip
+          new="sha256:$(sha256sum $zip | cut -d' ' -f1)"
+          old=$(gh release list --limit 1 --exclude-drafts --json tagName --jq '.[].tagName')
+          if [ -n "$old" ]; then
+            old=$(gh release view --json assets --jq ".assets[] | select(.name == \"$zip\") | .digest")
+          fi
+          if [ "$new" = "$old" ]; then
+            echo "The print files have not changed: the latest release stays."
+          else
+            gh release create "print-files-$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" $zip --target "$(git rev-parse HEAD)" --latest \
+              --title "Print files $(date +%Y-%m-%d)" --notes-file files/README.txt
+          fi
+      - run: mkdir site && cp index.html preview.png three.LICENSE.txt site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@v5

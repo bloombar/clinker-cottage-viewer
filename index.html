@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Everything is inside this file. The policy below blocks all network access. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
-<title>House model</title>
+<title>Clinker Cottage</title>
 <style>
   :root { color-scheme: light; --ink:#26302f; --line:#c9d0cc; --panel:#fbfcfa; --accent:#8f4632; }
   * { box-sizing:border-box; }
@@ -20,6 +20,8 @@
   button { font:inherit; padding:7px 8px; border:1px solid var(--line); border-radius:5px; background:#fff; color:inherit; cursor:pointer; }
   button:hover { border-color:var(--accent); }
   :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  a.download { display:block; padding:8px; margin-bottom:6px; border-radius:5px; background:var(--accent); color:#fff; text-align:center; text-decoration:none; }
+  a.download:hover { text-decoration:underline; }
   label.part { display:flex; align-items:center; gap:8px; padding:4px 0; cursor:pointer; }
   .chip { width:12px; height:12px; border-radius:3px; border:1px solid #0003; }
   input { accent-color:var(--accent); }
@@ -33,7 +35,11 @@
 <body>
 <div id="stage"><div id="error" role="alert"></div></div>
 <aside>
-  <h1>House model</h1>
+  <h1>Clinker Cottage</h1>
+  <fieldset><legend>Print it</legend>
+    <a class="download" href="https://github.com/bloombar/clinker-cottage-viewer/releases/latest/download/clinker-cottage-print-files.zip">Download the print files (zip)</a>
+    <p class="hint">Ready for a Flashforge Adventurer 4, plus STL files for any other printer.</p>
+  </fieldset>
   <fieldset><legend>View</legend><div class="views" id="views"></div></fieldset>
   <fieldset><legend>Parts</legend><div id="parts"></div></fieldset>
   <fieldset><legend>Look inside</legend>
